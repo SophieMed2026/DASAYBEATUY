@@ -58,7 +58,6 @@ footer a{color:var(--ink);font-weight:600}
 </section>
 </main>
 <footer><nav><a href="dasay-faq.html">FAQ</a><a href="dasay-factsheet.html">Fact sheet</a><a href="dasay-press.html">Press release</a><a href="https://www.instagram.com/dasaybeauty/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/dasaybeauty?s=11" target="_blank" rel="noopener">X</a></nav>© DASAY beauty</footer>
-<script>
 let items=[];
 const sel=()=>document.querySelector('input[name=s]:checked').value.split('|');
 document.querySelectorAll('input[name=s]').forEach(i=>i.addEventListener('change',()=>{document.getElementById('price').textContent='$'+sel()[2]}));
