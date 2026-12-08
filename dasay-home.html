@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DASAY beauty – Blossom Serum</title>
+<style>
+:root{--bg:#fdf3dc;--ink:#4a3a2a;--muted:#7a6a58;--card:#fffaf0;--sky:#bfe0ec;--sun:#f2a526;--line:#ead9b4;--btn-ink:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a2218;--ink:#f6ead2;--muted:#c9b896;--card:#372d20;--sky:#5f8796;--sun:#f2a526;--line:#4d3f2c;--btn-ink:#2a2218}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Quicksand","Trebuchet MS",system-ui,sans-serif;line-height:1.5}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;max-width:1000px;margin:0 auto}
+.brand{font-size:1.5rem;letter-spacing:.14em;font-weight:500}.brand small{display:block;font-size:.8rem;letter-spacing:.25em;margin-top:-4px}
+.cart{border:1.5px solid var(--ink);background:none;color:var(--ink);border-radius:99px;padding:8px 16px;font:inherit;font-weight:600}
+main{max-width:1000px;margin:0 auto;padding:8px 24px 48px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+@media(max-width:720px){main{grid-template-columns:1fr;gap:24px}}
+img{max-width:100%;display:block;border-radius:20px}
+h1{font-size:2.4rem;margin:0 0 4px;font-weight:600}
+.sub{color:var(--muted);margin:0 0 20px}
+.price{font-size:2rem;font-weight:700;margin:8px 0 16px}
+.sizes{display:grid;gap:10px;margin:0 0 20px;padding:0;border:0}
+.sizes label{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;font-weight:600}
+.sizes label span{font-weight:500;color:var(--muted);font-size:.9rem;display:block}
+.sizes input{position:absolute;opacity:0}
+.sizes label:has(input:checked){border-color:var(--sun)}
+.sizes label:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.add{width:100%;background:var(--sun);color:#2a2218;border:0;border-radius:99px;padding:16px;font:inherit;font-size:1.1rem;font-weight:700;cursor:pointer}
+.add:focus-visible,.cart:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.msg{min-height:1.5em;margin-top:12px;font-weight:600}
+.wide{grid-column:1/-1}
+footer{text-align:center;color:var(--muted);padding:0 24px 32px;font-size:.9rem}
+
+.back{color:var(--ink);font-weight:600}
+.faq{max-width:720px;margin:0 auto;padding:8px 24px 48px}
+.faq h1{margin-bottom:20px}
+details{background:var(--card);border:2px solid var(--line);border-radius:14px;margin:0 0 10px;padding:0}
+summary{cursor:pointer;padding:14px 16px;font-weight:600;list-style-position:inside}
+summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:12px}
+details p{margin:0;padding:0 16px 16px;color:var(--muted)}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-bottom:12px}
+footer a{color:var(--ink);font-weight:600}
+</style></head>
+<body>
+<header><div class="brand">DASAY<small>beauty</small></div><button class="cart" id="cart" aria-live="polite">Cart (0)</button></header>
+<main>
+<div><img src="bottles.jpg" alt="DASAY Blossom Serum in small, medium and large sizes"></div>
+<section>
+<h1>Blossom Serum</h1>
+<p class="sub">Hydrating daily serum</p>
+<div class="price" id="price">$9.99</div>
+<fieldset class="sizes">
+<legend style="position:absolute;opacity:0">Choose a size</legend>
+<label><div>Large<span>1.7 fl oz</span></div><b>$9.99</b><input type="radio" name="s" value="Large|1.7 fl oz|9.99" checked></label>
+<label><div>Medium<span>1 fl oz</span></div><b>$7.99</b><input type="radio" name="s" value="Medium|1 fl oz|7.99"></label>
+<label><div>Small, for travel<span>0.33 fl oz</span></div><b>$5.99</b><input type="radio" name="s" value="Small|0.33 fl oz|5.99"></label>
+</fieldset>
+<button class="add" id="add">Add to cart</button>
+<div class="msg" id="msg" role="status"></div>
+</section>
+</main>
+<footer><nav><a href="dasay-faq.html">FAQ</a><a href="dasay-factsheet.html">Fact sheet</a><a href="dasay-press.html">Press release</a><a href="https://www.instagram.com/dasaybeauty/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/dasaybeauty?s=11" target="_blank" rel="noopener">X</a></nav>© DASAY beauty</footer>
+<script>
+let items=[];
+const sel=()=>document.querySelector('input[name=s]:checked').value.split('|');
+document.querySelectorAll('input[name=s]').forEach(i=>i.addEventListener('change',()=>{document.getElementById('price').textContent='$'+sel()[2]}));
+document.getElementById('add').addEventListener('click',()=>{
+  const [n,sz,p]=sel();items.push(+p);
+  const t=items.reduce((a,b)=>a+b,0).toFixed(2);
+  document.getElementById('cart').textContent='Cart ('+items.length+')';
+  document.getElementById('msg').textContent='Added '+n+' ('+sz+'). Cart total: $'+t;
+});
+</script></body></html>
